@@ -49,7 +49,7 @@ CREATE TABLE IF NOT EXISTS products (
 -- KHÔNG lưu mật khẩu dạng text thường như dự án cũ ('123').
 -- Chỉ lưu password_hash bằng bcrypt / argon2.
 -- password_hash bên dưới là hash bcrypt thật (cost 10)
--- của mật khẩu DEMO mới (xem DEPLOY.md mục 1) cho cả 2 tài khoản mẫu
+-- của mật khẩu demo (đặt lại ngày 05/12/2026, khớp README và users.ts) cho cả 2 tài khoản mẫu
 -- (salt khác nhau nên 2 hash khác nhau). CHỈ DÙNG CHO DEMO — production
 -- phải đổi mật khẩu mạnh riêng từng tài khoản.
 -- ============================================================
@@ -261,12 +261,12 @@ INSERT INTO products (id, name, image, price, quantity, status, id_category, des
 
 -- 2 user mẫu
 -- password_hash bên dưới là hash bcrypt thật (cost 10) của mật khẩu
--- của mật khẩu DEMO mới (xem DEPLOY.md mục 1 — KHÔNG ghi mật khẩu text vào file này).
+-- của mật khẩu demo (đặt lại ngày 05/12/2026 — KHÔNG ghi mật khẩu text vào file này).
 -- CHỈ DÙNG CHO DEMO. Production phải đổi mật khẩu mạnh riêng từng
 -- tài khoản; tuyệt đối không ghi mật khẩu thật vào file SQL / git.
 INSERT INTO users (id, name, email, phone, password_hash, role) VALUES
-  (1, 'Admin Camping', 'admin@camping.vn', '0901234567', '$2a$10$fszm16X4ha07LNsfk25CweksyRbXaXhpVDjHHVmsZIku4G2PdBG0.', 'admin'),
-  (2, 'Nguyễn Văn An', 'user@camping.vn', '0912345678', '$2a$10$lEDUhevukBCWumbq2X6hPuwXDANkfZBPe2pT3V..HIJigQCe61gGu', 'user');
+  (1, 'Admin Camping', 'admin@camping.vn', '0901234567', '$2b$10$R8kKVePnuTjFYRw7BOpjf.pWOUvhf2GubRAtWFDYV3.AAJUqtYWnG', 'admin'),
+  (2, 'Nguyễn Văn An', 'user@camping.vn', '0912345678', '$2b$10$wWK5Ew5G5JhTkTPmW9BHquKfmBc2vP.u1vh6ea23BBbC1KJNEAmlS', 'user');
 
 -- 2 đơn hàng mẫu + chi tiết (tổng tiền khớp với items)
 -- Đơn 1: 1 x Lều Cloud Up 2 (2.890.000) + 2 x Đèn lồng LED (350.000) = 3.590.000
