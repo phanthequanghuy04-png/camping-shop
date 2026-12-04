@@ -9,7 +9,13 @@
          preload sẽ chỉ bắt đầu tải sau khi bundle JS chạy; preload để
          ảnh tải song song ngay từ đầu. Đường dẫn tương đối để khớp
          base /camping-shop/ khi deploy lên GitHub Pages. -->
-    <link rel="preload" as="image" href="images/hero-camp.jpg" />
+    <link
+      rel="preload"
+      as="image"
+      imagesrcset="images/hero-camp-800.webp 800w, images/hero-camp-1600.webp 1600w"
+      imagesizes="100vw"
+      fetchpriority="high"
+    />
     <script>
       // Khôi phục đường dẫn gốc sau khi 404.html chuyển hướng (?/admin).
       // Chạy trước khi React khởi động để Router nhận đúng đường dẫn.
