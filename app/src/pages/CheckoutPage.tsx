@@ -101,7 +101,7 @@ export default function CheckoutPage() {
     const bankConfig =
       successPaymentMethod === 'bank_transfer' ? getBankConfig() : null
     return (
-      <main className="mx-auto max-w-lg px-4 py-16 text-center">
+      <main id="main-content" tabIndex={-1} className="mx-auto max-w-lg px-4 py-16 text-center">
         <div className="rounded-2xl border border-emerald-200 bg-white p-8 shadow-lg">
           <p
             className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-3xl text-emerald-700"
@@ -240,7 +240,7 @@ export default function CheckoutPage() {
 
   if (detailedItems.length === 0) {
     return (
-      <main className="mx-auto max-w-3xl px-4 py-16 text-center">
+      <main id="main-content" tabIndex={-1} className="mx-auto max-w-3xl px-4 py-16 text-center">
         <h1 className="text-2xl font-bold text-emerald-900 sm:text-3xl">
           Giỏ hàng của bạn đang trống
         </h1>
@@ -378,7 +378,7 @@ export default function CheckoutPage() {
     'w-full rounded-lg border border-gray-300 px-3 py-2.5 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-100'
 
   return (
-    <main className="checkout-page mx-auto max-w-4xl px-4 py-8">
+    <main id="main-content" tabIndex={-1} className="checkout-page mx-auto max-w-4xl px-4 py-8">
       <h1 className="text-2xl font-bold text-emerald-900 sm:text-3xl">
         Thanh toán
       </h1>
