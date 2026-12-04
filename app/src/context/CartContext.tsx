@@ -120,13 +120,25 @@ export function CartProvider({ children }: { children: ReactNode }) {
   // vừa thêm món (kèm id món mới để nhấp nháy); đóng thì xóa flash.
   const [isDrawerOpen, setIsDrawerOpen] = useState(false)
   const [flashProductId, setFlashProductId] = useState<number | null>(null)
+  // WCAG 2.4.3 (M4): phần tử đã focus trước khi mở ngăn — đóng ngăn thì
+  // trả focus về đó (mẫu: closeChat() trong BackToTop.tsx).
+  const drawerOpenerRef = useRef<HTMLElement | null>(null)
   const openDrawer = useCallback((flashId?: number) => {
+    drawerOpenerRef.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null
     setFlashProductId(typeof flashId === 'number' ? flashId : null)
     setIsDrawerOpen(true)
   }, [])
   const closeDrawer = useCallback(() => {
+    const opener = drawerOpenerRef.current
+    drawerOpenerRef.current = null
     setIsDrawerOpen(false)
     setFlashProductId(null)
+    // Chỉ trả focus khi thực sự có phần tử đã mở ngăn (tránh giật focus
+    // khi closeDrawer() được gọi lúc ngăn đã đóng).
+    if (opener) opener.focus({ preventScroll: true })
   }, [])
 
   // Lưu giỏ xuống localStorage mỗi khi giỏ thay đổi (vào key của tài
