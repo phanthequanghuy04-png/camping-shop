@@ -16,6 +16,7 @@ import type { Product } from '../data/types'
 import { getProduct, getProducts } from '../lib/api'
 import { flyToCart } from '../lib/flyToCart'
 import { setScrollLocked } from '../lib/animations'
+import { trapTabKey } from '../lib/focusTrap'
 import { showToast } from '../lib/toast'
 import { requireLogin } from '../lib/requireLogin'
 
@@ -45,6 +46,10 @@ export default function ProductDetailPage() {
   // Xem ảnh lớn (lightbox): bấm vào ảnh lớn để xem toàn màn hình.
   const [lightboxOpen, setLightboxOpen] = useState(false)
   const lightboxCloseRef = useRef<HTMLButtonElement>(null)
+  // WCAG 2.4.3 (M4): nút ảnh đã mở lightbox + khung dialog — để bẫy
+  // Tab và trả focus khi đóng.
+  const lightboxOpenerRef = useRef<HTMLButtonElement>(null)
+  const lightboxRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (!lightboxOpen) return
@@ -52,12 +57,25 @@ export default function ProductDetailPage() {
     lightboxCloseRef.current?.focus()
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setLightboxOpen(false)
+      // WCAG 2.4.3 (M4): bẫy Tab trong lightbox.
+      trapTabKey(e, lightboxRef.current)
     }
     window.addEventListener('keydown', onKeyDown)
     return () => {
       window.removeEventListener('keydown', onKeyDown)
       setScrollLocked(false)
     }
+  }, [lightboxOpen])
+
+  // WCAG 2.4.3 (M4): đóng lightbox thì trả focus về nút ảnh đã mở nó.
+  // (Chỉ trả khi vừa chuyển từ mở sang đóng — không giật focus lúc
+  // mới vào trang, khi lightbox chưa từng mở.)
+  const prevLightboxOpenRef = useRef(false)
+  useEffect(() => {
+    if (prevLightboxOpenRef.current && !lightboxOpen) {
+      lightboxOpenerRef.current?.focus({ preventScroll: true })
+    }
+    prevLightboxOpenRef.current = lightboxOpen
   }, [lightboxOpen])
 
   useEffect(() => {
@@ -189,6 +207,7 @@ export default function ProductDetailPage() {
             <div className="pdp-img">
               <button
                 type="button"
+                ref={lightboxOpenerRef}
                 onClick={() => setLightboxOpen(true)}
                 aria-label={`Xem ảnh lớn: ${product.name}`}
                 className="relative block w-full cursor-zoom-in focus:outline-2 focus:outline-ring"
@@ -346,6 +365,7 @@ export default function ProductDetailPage() {
       {/* Xem ảnh lớn: bấm ảnh lớn để mở toàn màn hình, bấm nền / × / Esc để đóng */}
       {lightboxOpen && (
         <div
+          ref={lightboxRef}
           role="dialog"
           aria-modal="true"
           aria-label={`Ảnh lớn: ${product.name}`}
