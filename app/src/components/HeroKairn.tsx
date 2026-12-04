@@ -15,18 +15,15 @@
  * - Thẻ câu chuyện dẫn tới mục combo (#combos) thay cho "GLACIER COLLECTION".
  * - Social chỉ là họa tiết trang trí (shop chưa có trang mạng xã hội).
  */
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { resolveImage } from '../data/products'
 import PlanSwitch from './PlanSwitch'
 
 export default function HeroKairn() {
-  // Ảnh hero mờ dần vào khi tải xong (2026-11-28): trước đây ảnh 610KB
-  // về muộn thì hiện "bụp" một cái sau khi hiệu ứng vào trang đã chạy
-  // xong, còn nền section trong suốt nên chữ trắng khó đọc lúc chưa
-  // có ảnh. Nay nền xanh đậm (xem .kairn-hero trong index.css) giữ
-  // chữ đọc được, ảnh về thì mờ dần trong 0.7s.
-  const [imgLoaded, setImgLoaded] = useState(false)
+  // CWV Fix 2 (2026-12-05): bỏ hiệu ứng mờ dần 0.7s trên ảnh hero —
+  // LCP chỉ tính khi ảnh thực sự nhìn thấy được, fade-in tự cộng
+  // ~0.7s vào LCP. Ảnh hiện ngay khi tải xong, nền xanh đậm của
+  // section (xem .kairn-hero trong index.css) giữ chữ đọc được.
   return (
     <section className="kairn-hero relative overflow-hidden text-white">
       {/* Ảnh nền: lều vàng lúc hoàng hôn, rừng thông, lửa trại */}
@@ -38,11 +35,6 @@ export default function HeroKairn() {
         aria-hidden="true"
         decoding="async"
         fetchPriority="high"
-        onLoad={() => setImgLoaded(true)}
-        style={{
-          opacity: imgLoaded ? 1 : 0,
-          transition: 'opacity 0.7s ease',
-        }}
         className="absolute inset-0 h-full w-full object-cover object-[50%_30%]"
       />
       {/* Lớp phủ xanh rừng giữ chữ trắng đọc rõ trên ảnh sáng */}
