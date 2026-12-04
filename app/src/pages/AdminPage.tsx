@@ -459,7 +459,7 @@ export default function AdminPage() {
   // Chưa đọc xong session thì chưa quyết định chặn hay cho xem.
   if (session === undefined) {
     return (
-      <main className="mx-auto max-w-6xl px-4 py-8">
+      <main id="main-content" tabIndex={-1} className="mx-auto max-w-6xl px-4 py-8">
         <p className="text-muted-foreground">Đang kiểm tra quyền truy cập…</p>
       </main>
     )
@@ -468,7 +468,7 @@ export default function AdminPage() {
   // Chưa đăng nhập -> chặn, yêu cầu đăng nhập bằng tài khoản admin.
   if (session === null) {
     return (
-      <main className="mx-auto max-w-2xl px-4 py-16 text-center">
+      <main id="main-content" tabIndex={-1} className="mx-auto max-w-2xl px-4 py-16 text-center">
         <h1 className="text-2xl font-bold text-gray-900">
           Bạn cần đăng nhập để xem trang này
         </h1>
@@ -491,7 +491,7 @@ export default function AdminPage() {
   // Đã đăng nhập nhưng không phải admin -> chặn hẳn.
   if (session.role !== 'admin') {
     return (
-      <main className="mx-auto max-w-2xl px-4 py-16 text-center">
+      <main id="main-content" tabIndex={-1} className="mx-auto max-w-2xl px-4 py-16 text-center">
         <h1 className="text-2xl font-bold text-gray-900">
           Chỉ admin mới xem được trang này
         </h1>
@@ -850,7 +850,7 @@ export default function AdminPage() {
   ]
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-8">
+    <main id="main-content" tabIndex={-1} className="mx-auto max-w-6xl px-4 py-8">
       <h1 className="text-2xl font-bold text-gray-900 sm:text-3xl">
         Trang quản trị
       </h1>
