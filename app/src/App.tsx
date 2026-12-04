@@ -410,6 +410,12 @@ function AppContent() {
 
   return (
     <>
+      {/* WCAG 2.4.1 (H2): skip link — Tab đầu tiên hiện link này, bấm thì
+          nhảy thẳng tới nội dung chính (main#main-content), khỏi Tab qua
+          toàn bộ header. */}
+      <a href="#main-content" className="skip-link">
+        Bỏ qua tới nội dung chính
+      </a>
       <Header />
 
       {toast && (
@@ -467,7 +473,7 @@ function AppContent() {
         <Route
           path="*"
           element={
-            <main className="mx-auto max-w-3xl px-4 py-16 text-center">
+            <main id="main-content" tabIndex={-1} className="mx-auto max-w-3xl px-4 py-16 text-center">
               <h1 className="text-3xl font-bold text-emerald-900">
                 Không tìm thấy trang
               </h1>
