@@ -121,7 +121,9 @@ export default function ReviewFilter({ product }: { product: Product }) {
       <div className="u261-tp">
         <div className="u261-av">
           <b>{avg}</b>
-          <span className="u261-st" aria-label={`Trung bình ${avg} trên 5 sao`}>
+          {/* WCAG 4.1.2 (M1): aria-label chỉ có tác dụng khi phần tử có
+              role — thêm role="img" để SR đọc nhãn thay vì chuỗi sao. */}
+          <span className="u261-st" role="img" aria-label={`Trung bình ${avg} trên 5 sao`}>
             ★★★★★
             <i
               aria-hidden="true"
@@ -186,7 +188,7 @@ export default function ReviewFilter({ product }: { product: Product }) {
               style={{ animationDelay: `${i * 0.06}s` }}
             >
               <header>
-                <i aria-label={`${r.stars}/5 sao`}>{stars(r.stars)}</i>
+                <i role="img" aria-label={`${r.stars}/5 sao`}>{stars(r.stars)}</i>
                 <span>{r.author}</span>
                 <time dateTime={r.date.split('/').reverse().join('-')}>
                   {r.date}
