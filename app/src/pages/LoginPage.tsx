@@ -75,7 +75,7 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="mx-auto max-w-md px-4 py-12">
+    <main id="main-content" tabIndex={-1} className="mx-auto max-w-md px-4 py-12">
       <div className="rounded-xl border border-border bg-surface p-6 shadow-sm">
         <h1 className="text-2xl font-bold text-foreground">Đăng nhập</h1>
         <p className="mt-2 text-sm text-muted-foreground">
