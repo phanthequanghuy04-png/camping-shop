@@ -172,7 +172,7 @@ export default function CheckoutPage() {
             )}
             Trạng thái: Chờ xử lý
             <br />
-            <span className="text-xs text-gray-500">
+            <span className="text-xs text-muted-foreground">
               {orderSource === 'api'
                 ? 'Đơn đã lưu vào hệ thống qua API.'
                 : 'API chưa chạy nên đơn tạm lưu trên trình duyệt này.'}
@@ -209,7 +209,7 @@ export default function CheckoutPage() {
                     <br />
                     Nội dung: CampingShop DH{placedOrder.id}
                   </p>
-                  <p className="mt-2 text-xs text-gray-500">
+                  <p className="mt-2 text-xs text-muted-foreground">
                     Quét mã bằng app ngân hàng bất kỳ. Shop xác nhận tiền
                     về rồi mới giao hàng.
                   </p>
@@ -547,7 +547,7 @@ export default function CheckoutPage() {
                 {fieldErrors.phone}
               </span>
             )}
-            <span className="mt-1 block text-xs text-gray-500">
+            <span className="mt-1 block text-xs text-muted-foreground">
               Số điện thoại gồm đúng 10 chữ số.
             </span>
           </label>
@@ -574,7 +574,7 @@ export default function CheckoutPage() {
                 </option>
               ))}
             </select>
-            <span className="mt-1 block text-xs text-gray-500">
+            <span className="mt-1 block text-xs text-muted-foreground">
               Miễn phí vận chuyển cho đơn từ 500.000₫.
             </span>
           </label>
@@ -609,7 +609,7 @@ export default function CheckoutPage() {
                     <span className="block text-sm font-medium text-gray-900">
                       {method.label}
                     </span>
-                    <span className="block text-xs text-gray-500">
+                    <span className="block text-xs text-muted-foreground">
                       {method.note}
                     </span>
                   </span>
@@ -638,7 +638,7 @@ export default function CheckoutPage() {
               >
                 <span className="text-gray-700">
                   {item.product?.name ?? `Sản phẩm #${item.productId}`}
-                  <span className="text-gray-500"> × {item.quantity}</span>
+                  <span className="text-muted-foreground"> × {item.quantity}</span>
                 </span>
                 <span className="shrink-0 font-medium text-gray-900">
                   {formatVND(item.subtotal)}
@@ -683,7 +683,7 @@ export default function CheckoutPage() {
               <span>Tổng tiền</span>
               <span>{formatVND(payable)}</span>
             </p>
-            <p className="mt-1 text-xs text-gray-500">
+            <p className="mt-1 text-xs text-muted-foreground">
               {paymentMethod === 'bank_transfer'
                 ? 'Chuyển khoản ngân hàng / VietQR — quét mã sau khi đặt hàng.'
                 : 'Thanh toán khi nhận hàng (COD).'}
