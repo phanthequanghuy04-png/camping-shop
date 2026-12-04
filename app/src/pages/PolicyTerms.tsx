@@ -8,7 +8,7 @@ import PolicyNav from '../components/PolicyNav'
 
 export default function PolicyTerms() {
   return (
-    <main className="mx-auto max-w-[800px] px-4 py-8 sm:px-6">
+    <main id="main-content" tabIndex={-1} className="mx-auto max-w-[800px] px-4 py-8 sm:px-6">
       <h1 className="font-bold">Điều khoản sử dụng</h1>
       <p className="mt-2 text-muted-foreground">
         Khi mua hàng trên Camping Shop, bạn đồng ý với các điều khoản dưới
