@@ -268,7 +268,9 @@ export default function SearchAutocomplete({
                     {product.image ? (
                       <img
                         src={resolveImage(product.image)}
-                        alt=""
+                        // WCAG 1.1.1 (L2): thumbnail gợi ý tìm kiếm mang
+                        // tên sản phẩm (đã có tên dạng text ngay cạnh).
+                        alt={product.name}
                         loading="lazy"
                       />
                     ) : (
