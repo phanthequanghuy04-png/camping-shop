@@ -207,7 +207,7 @@ export default function StickyBuyBar({
         <div className="u221-in">
           <div className="u221-rw">
             {imgSrc ? (
-              <img src={imgSrc} alt="" className="u221-th" />
+              <img src={imgSrc} alt={product.name} className="u221-th" />
             ) : (
               <span className="u221-th" aria-hidden="true" />
             )}
