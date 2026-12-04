@@ -8,7 +8,7 @@ export default function CartPage() {
 
   if (detailedItems.length === 0) {
     return (
-      <main className="mx-auto max-w-3xl px-4 py-16 text-center">
+      <main id="main-content" tabIndex={-1} className="mx-auto max-w-3xl px-4 py-16 text-center">
         <p className="text-5xl" aria-hidden="true">
           🛒
         </p>
@@ -30,7 +30,7 @@ export default function CartPage() {
   }
 
   return (
-    <main className="cart-page mx-auto max-w-4xl px-4 py-8">
+    <main id="main-content" tabIndex={-1} className="cart-page mx-auto max-w-4xl px-4 py-8">
       <h1 className="text-2xl font-bold text-emerald-900 sm:text-3xl">
         Giỏ hàng ({totalQty} sản phẩm)
       </h1>
