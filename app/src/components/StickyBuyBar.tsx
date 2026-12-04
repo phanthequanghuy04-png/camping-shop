@@ -265,7 +265,9 @@ export default function StickyBuyBar({
                 >
                   −
                 </button>
-                <span aria-live="polite" aria-label={`Số lượng đã chọn: ${qty}`}>
+                {/* WCAG 4.1.2 (M1): bỏ aria-label khỏi <span> — số lượng
+                    đã có aria-live + group "Chọn số lượng" làm ngữ cảnh. */}
+                <span aria-live="polite">
                   {qty}
                 </span>
                 <button
