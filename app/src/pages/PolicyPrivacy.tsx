@@ -6,7 +6,7 @@ import PolicyNav from '../components/PolicyNav'
 
 export default function PolicyPrivacy() {
   return (
-    <main className="mx-auto max-w-[800px] px-4 py-8 sm:px-6">
+    <main id="main-content" tabIndex={-1} className="mx-auto max-w-[800px] px-4 py-8 sm:px-6">
       <h1 className="font-bold">Bảo mật</h1>
       <p className="mt-2 text-muted-foreground">
         Shop chỉ thu thập những thông tin cần thiết để giao hàng và cập nhật
