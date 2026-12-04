@@ -6,7 +6,7 @@ import type { User } from './types'
  * (id, tên, email, SĐT, role, password_hash).
  *
  * MẬT KHẨU DEMO — CHỈ DÙNG CHO BẢN DEMO FRONTEND, KHÔNG PHẢI MẬT KHẨU THẬT:
- * mật khẩu mẫu mới xem DEPLOY.md mục 1 (đã đổi ngày 27/11/2026, không còn '123456'). Đăng nhập demo
+ * Mật khẩu demo là '123456' cho cả 2 tài khoản mẫu (đặt lại ngày 05/12/2026 cho khớp README). Đăng nhập demo
  * KHÔNG còn so sánh text thường mà kiểm tra bằng
  * bcrypt.compareSync(password, password_hash) trong checkDemoLogin.
  * password_hash dưới đây là hash bcrypt thật (cost 10, salt khác nhau
@@ -20,7 +20,7 @@ import type { User } from './types'
  * Khi có backend/API thật, bỏ DEMO_PASSWORD, seedUsers.password_hash
  * và hàm checkDemoLogin.
  */
-export const DEMO_PASSWORD = 'q2aPhiYQVQgDH3m7'
+export const DEMO_PASSWORD = '123456'
 
 /**
  * Tài khoản mẫu + password_hash (chỉ dùng nội bộ trong file này).
@@ -41,7 +41,7 @@ export const seedUsers: SeedUser[] = [
     phone: '0901234567',
     role: 'admin',
     password_hash:
-      '$2a$10$fszm16X4ha07LNsfk25CweksyRbXaXhpVDjHHVmsZIku4G2PdBG0.',
+      '$2b$10$R8kKVePnuTjFYRw7BOpjf.pWOUvhf2GubRAtWFDYV3.AAJUqtYWnG',
   },
   {
     id: 2,
@@ -50,7 +50,7 @@ export const seedUsers: SeedUser[] = [
     phone: '0912345678',
     role: 'user',
     password_hash:
-      '$2a$10$lEDUhevukBCWumbq2X6hPuwXDANkfZBPe2pT3V..HIJigQCe61gGu',
+      '$2b$10$wWK5Ew5G5JhTkTPmW9BHquKfmBc2vP.u1vh6ea23BBbC1KJNEAmlS',
   },
 ]
 
