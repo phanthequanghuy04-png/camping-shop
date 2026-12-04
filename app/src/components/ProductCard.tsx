@@ -208,10 +208,13 @@ export default function ProductCard({ product, index = 0 }: ProductCardProps) {
 
         <div className="u441-row">
           <div className="u441-meta">
-            <p
-              className="u441-rt"
-              aria-label={`Đánh giá ${product.rating} trên 5`}
-            >
+            {/* WCAG 4.1.2 (M1): bỏ aria-label khỏi <p> (SR bỏ qua nhãn
+                trên phần tử không tương tác) — thay bằng text sr-only,
+                số "4.9 / 5" vẫn hiện cho mọi người. */}
+            <p className="u441-rt">
+              <span className="sr-only">
+                Đánh giá {product.rating} trên 5 sao
+              </span>
               <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                 <path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9L10 1.5z" />
               </svg>
