@@ -34,6 +34,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { formatPrice, resolveImage } from '../data/products'
 import type { Product } from '../data/types'
+import { trapTabKey } from '../lib/focusTrap'
 
 export interface StickyBuyBarProps {
   product: Product
@@ -62,6 +63,8 @@ export default function StickyBuyBar({
 
   const closeRef = useRef<HTMLButtonElement>(null)
   const barBuyRef = useRef<HTMLButtonElement>(null)
+  // WCAG 2.4.3 (M4): khung sheet — để bẫy Tab khi mở.
+  const sheetRef = useRef<HTMLDivElement>(null)
   const timersRef = useRef<number[]>([])
 
   const later = (fn: () => void, ms: number) => {
@@ -132,6 +135,9 @@ export default function StickyBuyBar({
     if (!sheet) return
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') closeSheet()
+      // WCAG 2.4.3 (M4): bẫy Tab trong sheet khi mở. Trả focus khi đóng
+      // đã có sẵn trong closeSheet() (về nút "Mua ngay" trên thanh).
+      trapTabKey(e, sheetRef.current)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -197,8 +203,6 @@ export default function StickyBuyBar({
       <div className="u221-ov" aria-hidden="true" onClick={() => closeSheet()} />
       <div
         className="u221-br"
-        aria-hidden={!visible}
-        aria-label="Thanh mua nhanh"
       >
         <div className="u221-in">
           <div className="u221-rw">
@@ -225,12 +229,16 @@ export default function StickyBuyBar({
               {outOfStock ? 'Hết hàng' : 'Mua ngay'}
             </button>
           </div>
+          {/* WCAG 4.1.2: bỏ aria-hidden khỏi sheet — khi đóng, CSS
+              .u221-op đã visibility:hidden nên nút bên trong không Tab
+              tới được; aria-hidden + nút focusable là lỗi axe
+              aria-hidden-focus (cùng mẫu với ngăn giỏ H1). */}
           <div
+            ref={sheetRef}
             className="u221-op"
             role="dialog"
             aria-modal="true"
             aria-label="Chọn số lượng và mua hàng"
-            aria-hidden={!sheet}
           >
             <div className="u221-oh">
               <span>Số lượng</span>
