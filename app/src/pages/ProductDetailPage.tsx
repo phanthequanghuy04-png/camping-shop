@@ -155,12 +155,14 @@ export default function ProductDetailPage() {
   return (
     <main id="main-content" tabIndex={-1} className="bg-background text-foreground">
       <div className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6 md:py-12">
+        {/* WCAG 1.4.1 (M2): link breadcrumb gạch chân MẶC ĐỊNH (không chỉ
+            hover) — trước đây chỉ phân biệt link bằng màu (1,12:1). */}
         <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
-          <Link to="/" className="hover:text-primary-text hover:underline">
+          <Link to="/" className="underline underline-offset-4 hover:text-primary-text">
             Trang chủ
           </Link>
           {' / '}
-          <Link to="/shop" className="hover:text-primary-text hover:underline">
+          <Link to="/shop" className="underline underline-offset-4 hover:text-primary-text">
             Cửa hàng
           </Link>
           {category && (
@@ -168,7 +170,7 @@ export default function ProductDetailPage() {
               {' / '}
               <Link
                 to={`/shop?category=${category.id}`}
-                className="hover:text-primary-text hover:underline"
+                className="underline underline-offset-4 hover:text-primary-text"
               >
                 {category.name}
               </Link>
@@ -220,7 +222,12 @@ export default function ProductDetailPage() {
               {product.name}
             </h1>
 
-            <p className="mt-3 flex items-center gap-1 text-sm text-muted-foreground" aria-label={`Đánh giá ${product.rating} trên 5`}>
+            {/* WCAG 4.1.2 (M1): như ProductCard — sr-only thay aria-label
+                trên <p> không tương tác. */}
+            <p className="mt-3 flex items-center gap-1 text-sm text-muted-foreground">
+              <span className="sr-only">
+                Đánh giá {product.rating} trên 5 sao
+              </span>
               <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" className="h-5 w-5 text-[#C68A4B]">
                 <path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9L10 1.5z" />
               </svg>
