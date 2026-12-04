@@ -14,7 +14,10 @@ const DIGITS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']
 function RollingNumber({ value }: { value: number }) {
   const text = formatVND(value)
   return (
-    <b aria-label={text}>
+    // WCAG 4.1.2 (M1): bỏ aria-label khỏi <b> (SR bỏ qua) — các chữ số
+    // lăn đều aria-hidden, nên thêm text sr-only để SR đọc được tổng tiền.
+    <b>
+      <span className="sr-only">{text}</span>
       {text.split('').map((ch, i) => {
         if (/\d/.test(ch)) {
           const d = Number(ch)
