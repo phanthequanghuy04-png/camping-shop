@@ -54,6 +54,9 @@ export default function CartDrawer() {
   } = useCart()
   const navigate = useNavigate()
   const closeRef = useRef<HTMLButtonElement>(null)
+  // WCAG 4.1.2 (H1): ref tới <aside> để bẫy focus khi mở (xem M4) và
+  // để inert hoạt động đúng — xem thẻ <aside> bên dưới.
+  const drawerRef = useRef<HTMLElement>(null)
   const [removingIds, setRemovingIds] = useState<ReadonlySet<number>>(
     new Set(),
   )
@@ -113,10 +116,16 @@ export default function CartDrawer() {
     <div className={`ux u240-root${isDrawerOpen ? ' is-open' : ''}`}>
       <div className="u240-ov" aria-hidden="true" onClick={closeDrawer} />
       <aside
+        ref={drawerRef}
         className="u240-dr"
         role="dialog"
         aria-modal="true"
-        aria-hidden={!isDrawerOpen}
+        // WCAG 4.1.2 (H1): KHÔNG dùng aria-hidden khi đóng — phần tử
+        // aria-hidden chứa nút focusable là lỗi axe aria-hidden-focus.
+        // Thay bằng inert (React 19): nút bên trong rời khỏi tab order
+        // và bị ẩn khỏi screen reader khi đóng; CSS .u240-dr cũng ẩn
+        // visibility khi đóng để giữ hiệu ứng trượt ra.
+        inert={!isDrawerOpen}
         aria-label="Giỏ hàng"
       >
         <div className="u240-dh">
