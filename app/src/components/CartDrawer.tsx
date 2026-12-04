@@ -204,7 +204,9 @@ export default function CartDrawer() {
                       <img
                         className="u240-th"
                         src={resolveImage(item.product.image)}
-                        alt=""
+                        // WCAG 1.1.1 (L2): thumbnail là ảnh có thông tin
+                        // (nhận ra sản phẩm) nên alt = tên sản phẩm.
+                        alt={item.product?.name ?? 'Sản phẩm trong giỏ hàng'}
                       />
                     ) : (
                       <span className="u240-th" aria-hidden="true" />
