@@ -4,8 +4,17 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- CWV Fix 2 (2026-12-05): font qua <link> + preconnect thay cho
+         @import trong CSS — trình duyệt bắt đầu tải font song song ngay
+         từ <head>, không chờ CSS tải xong. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@700;800&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
     <title>Camping Shop — Đồ cắm trại</title>
-    <!-- Preload ảnh hero (610KB): ảnh do React render nên không có
+    <!-- Preload ảnh hero (WebP 800w/1600w): ảnh do React render nên không có
          preload sẽ chỉ bắt đầu tải sau khi bundle JS chạy; preload để
          ảnh tải song song ngay từ đầu. Đường dẫn tương đối để khớp
          base /camping-shop/ khi deploy lên GitHub Pages. -->
