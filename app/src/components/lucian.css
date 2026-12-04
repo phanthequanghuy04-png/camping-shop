@@ -892,11 +892,22 @@
   background: var(--ux-surface);
   box-shadow: -20px 0 40px -20px rgba(0, 0, 0, 0.35);
   transform: translateX(105%);
-  transition: transform 0.45s cubic-bezier(0.3, 1, 0.3, 1);
+  /* WCAG 4.1.2 (H1): khi đóng thì ẩn khỏi tab order + screen reader
+     (visibility:hidden) — trước đây ngăn chỉ trượt khỏi màn hình nên
+     nút bên trong vẫn Tab tới được. Delay 0.45s = đúng thời gian trượt
+     ra, để hiệu ứng đóng vẫn chạy đủ. */
+  visibility: hidden;
+  transition:
+    transform 0.45s cubic-bezier(0.3, 1, 0.3, 1),
+    visibility 0s 0.45s;
   border-radius: 24px 0 0 24px;
 }
 .u240-root.is-open .u240-dr {
   transform: none;
+  visibility: visible;
+  transition:
+    transform 0.45s cubic-bezier(0.3, 1, 0.3, 1),
+    visibility 0s 0s;
 }
 .u240-dh {
   display: flex;
