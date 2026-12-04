@@ -95,7 +95,7 @@ export default function OrdersPage() {
 
   if (!sessionUser) {
     return (
-      <main className="mx-auto max-w-3xl px-4 py-16 text-center">
+      <main id="main-content" tabIndex={-1} className="mx-auto max-w-3xl px-4 py-16 text-center">
         <h1 className="text-2xl font-bold text-emerald-900 sm:text-3xl">
           Bạn cần đăng nhập để xem đơn hàng
         </h1>
@@ -115,7 +115,7 @@ export default function OrdersPage() {
   const mine = orders.filter((order) => order.user_id === sessionUser.id)
 
   return (
-    <main className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6">
+    <main id="main-content" tabIndex={-1} className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6">
       <h1 className="text-2xl font-bold text-emerald-900 sm:text-3xl">
         Đơn hàng của tôi
       </h1>
