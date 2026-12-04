@@ -861,31 +861,31 @@ export default function AdminPage() {
       {/* Thống kê nhanh */}
       <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-5">
         <div className="admin-glass admin-stat rounded-lg p-4">
-          <p className="text-xs text-gray-500">Sản phẩm đang bán</p>
+          <p className="text-xs text-muted-foreground">Sản phẩm đang bán</p>
           <p className="mt-1 text-2xl font-bold text-emerald-800">
             {visibleProducts.length}
           </p>
         </div>
         <div className="admin-glass admin-stat rounded-lg p-4">
-          <p className="text-xs text-gray-500">Sản phẩm hết hàng</p>
+          <p className="text-xs text-muted-foreground">Sản phẩm hết hàng</p>
           <p className="mt-1 text-2xl font-bold text-amber-700">
             {outOfStockProducts.length}
           </p>
         </div>
         <div className="admin-glass admin-stat rounded-lg p-4">
-          <p className="text-xs text-gray-500">Sản phẩm đang ẩn</p>
+          <p className="text-xs text-muted-foreground">Sản phẩm đang ẩn</p>
           <p className="mt-1 text-2xl font-bold text-gray-800">
             {hiddenProducts.length}
           </p>
         </div>
         <div className="admin-glass admin-stat rounded-lg p-4">
-          <p className="text-xs text-gray-500">Đơn chờ xử lý</p>
+          <p className="text-xs text-muted-foreground">Đơn chờ xử lý</p>
           <p className="mt-1 text-2xl font-bold text-amber-700">
             {pendingOrders}
           </p>
         </div>
         <div className="admin-glass admin-stat rounded-lg p-4">
-          <p className="text-xs text-gray-500">Tổng tiền đơn hàng</p>
+          <p className="text-xs text-muted-foreground">Tổng tiền đơn hàng</p>
           <p className="mt-1 text-xl font-bold text-emerald-800">
             {formatVnd(revenue)}
           </p>
@@ -952,7 +952,9 @@ export default function AdminPage() {
                 {editingProduct && (
                   <img
                     src={resolveImage(editingProduct.image)}
-                    alt=""
+                    // WCAG 1.1.1 (L2): ảnh xem trước trong form sửa không
+                    // có text thay thế ngay cạnh nên alt mô tả rõ.
+                    alt={`Ảnh hiện tại: ${editingProduct.name}`}
                     className="h-16 w-16 shrink-0 rounded-xl border border-gray-200 bg-white object-contain"
                   />
                 )}
@@ -961,7 +963,7 @@ export default function AdminPage() {
                     Sửa sản phẩm #{editingId}
                   </h2>
                   {editingProduct && (
-                    <p className="truncate text-sm text-gray-500">
+                    <p className="truncate text-sm text-muted-foreground">
                       {editingProduct.name}
                     </p>
                   )}
@@ -1074,7 +1076,7 @@ export default function AdminPage() {
                     onChange={handleEditImageFile}
                     className="hidden"
                   />
-                  <p className="mt-1 text-xs text-gray-500">
+                  <p className="mt-1 text-xs text-muted-foreground">
                     Nên dùng ảnh PNG/WebP đã tách nền sẵn — web tự cắt lề
                     trong suốt thừa và nén nhẹ trước khi tải lên. Tối đa 5
                     MB. Để trống cả hai ô ảnh thì giữ nguyên ảnh cũ.
@@ -1095,7 +1097,7 @@ export default function AdminPage() {
                         <p className="break-all font-medium text-gray-900">
                           {editImageFile.fileName}
                         </p>
-                        <p className="mt-1 text-xs text-gray-500">
+                        <p className="mt-1 text-xs text-muted-foreground">
                           {editImageFile.width}×{editImageFile.height} ·{' '}
                           {(editImageFile.size / 1024).toFixed(0)} KB
                           {editImageFile.trimmed
@@ -1154,7 +1156,7 @@ export default function AdminPage() {
               onChange={(e) => setProductSearch(e.target.value)}
               placeholder="Tìm theo tên sản phẩm… (gõ không dấu cũng được)"
               aria-label="Tìm sản phẩm trong quản trị"
-              className="w-full rounded-full border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-emerald-600 focus:outline-none sm:min-w-[240px] sm:flex-1"
+              className="w-full rounded-full border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 placeholder:text-muted-foreground focus:border-emerald-600 focus:outline-none sm:min-w-[240px] sm:flex-1"
             />
             <select
               value={productFilterCategory}
@@ -1242,7 +1244,7 @@ export default function AdminPage() {
                     <tr>
                       <td
                         colSpan={6}
-                        className="px-4 py-8 text-center text-gray-500"
+                        className="px-4 py-8 text-center text-muted-foreground"
                       >
                         Không có sản phẩm nào khớp bộ lọc. Thử đổi danh mục,
                         trạng thái, từ khóa hoặc cách sắp xếp.
@@ -1258,7 +1260,7 @@ export default function AdminPage() {
                         <span className="font-medium text-gray-900">
                           {product.name}
                         </span>
-                        <span className="block text-xs text-gray-500">
+                        <span className="block text-xs text-muted-foreground">
                           #{product.id}
                         </span>
                       </td>
@@ -1476,7 +1478,7 @@ export default function AdminPage() {
                 onChange={handleImageFile}
                 className="hidden"
               />
-              <p className="mt-1 text-xs text-gray-500">
+              <p className="mt-1 text-xs text-muted-foreground">
                 Nên dùng ảnh PNG/WebP đã tách nền sẵn — web tự cắt lề
                 trong suốt thừa và nén nhẹ trước khi tải lên. Tối đa 5 MB.
               </p>
@@ -1496,7 +1498,7 @@ export default function AdminPage() {
                     <p className="break-all font-medium text-gray-900">
                       {newImageFile.fileName}
                     </p>
-                    <p className="mt-1 text-xs text-gray-500">
+                    <p className="mt-1 text-xs text-muted-foreground">
                       {newImageFile.width}×{newImageFile.height} ·{' '}
                       {(newImageFile.size / 1024).toFixed(0)} KB
                       {newImageFile.trimmed
@@ -1615,12 +1617,12 @@ export default function AdminPage() {
                         <td className="px-4 py-3 text-gray-700">
                           {order.customer_name ?? 'Khách vãng lai'}
                           {order.phone && (
-                            <span className="block text-xs text-gray-500">
+                            <span className="block text-xs text-muted-foreground">
                               {order.phone}
                             </span>
                           )}
                           {order.address && (
-                            <span className="block max-w-56 text-xs text-gray-500">
+                            <span className="block max-w-56 text-xs text-muted-foreground">
                               {order.address}
                             </span>
                           )}
@@ -1699,7 +1701,7 @@ export default function AdminPage() {
                               → {ORDER_STATUS_LABELS[nextStatus]}
                             </button>
                           ) : (
-                            <span className="text-xs text-gray-400">—</span>
+                            <span className="text-xs text-muted-foreground">—</span>
                           )}
                         </td>
                       </tr>
