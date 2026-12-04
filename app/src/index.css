@@ -1,4 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@700;800&family=Inter:wght@400;500;600&display=swap');
+/* CWV Fix 2 (2026-12-05): font Google Fonts chuyển sang <link> +
+   preconnect trong index.html — @import trong CSS chặn render vì
+   chuỗi yêu cầu nối tiếp CSS → Google Fonts → file font. */
 @import "tailwindcss";
 
 /* ==========================================================================
