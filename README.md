@@ -2,7 +2,7 @@
 
 A full e-commerce website for camping gear: tents, sleeping bags, stoves, lights, backpacks, furniture, clothing and accessories. Prices are in VND.
 
-**Live Demo:** run locally (see Getting Started below).
+**Live Demo:** https://phanthequanghuy04-png.github.io/camping-shop/
 
 **React · TypeScript · Tailwind CSS · Vite · Node.js · Express · MySQL**
 
