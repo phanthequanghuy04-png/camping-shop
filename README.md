@@ -87,6 +87,8 @@ npm start
 
 The API runs at http://localhost:3001
 
+Backend config lives in `server/.env` — copy `server/.env.example` to `server/.env` and adjust the database settings if needed (the defaults work with a local MySQL `camping` database).
+
 ### Demo accounts (for demo only)
 
 | Role | Email | Password |
@@ -102,7 +104,7 @@ The API runs at http://localhost:3001
 
 ## Vietnamese Summary / Tóm tắt tiếng Việt
 
-Website bán đồ cắm trại: lều, túi ngủ, bếp dã ngoại, đèn, ba lô, bàn ghế, quần áo và phụ kiện, giá bằng VND, với trang chủ 3D hoàng hôn, trang cửa hàng lọc theo 8 danh mục / 28 sản phẩm, giỏ hàng, thanh toán, đăng nhập / đăng ký và trang quản trị. Frontend dùng Vite 8 + React 19 + TypeScript + Tailwind CSS v4, backend Node.js + Express (cổng 3001), cơ sở dữ liệu MySQL / MariaDB `camping` (6 bảng). Đây là dự án demo, chưa sẵn sàng cho production.
+Website bán đồ cắm trại: lều, túi ngủ, bếp dã ngoại, đèn, ba lô, bàn ghế, quần áo và phụ kiện, giá bằng VND, với trang chủ 3D hoàng hôn, trang cửa hàng lọc theo 8 danh mục / 28 sản phẩm, giỏ hàng, thanh toán, đăng nhập / đăng ký và trang quản trị. Frontend dùng Vite 8 + React 19 + TypeScript + Tailwind CSS v4, backend Node.js + Express (cổng 3001), cơ sở dữ liệu MySQL / MariaDB `camping` (6 bảng). Đây là dự án demo.
 
 ## Author
 
