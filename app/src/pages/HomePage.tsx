@@ -55,7 +55,7 @@ export default function HomePage() {
   )
 
   return (
-    <main className="home-clean text-foreground">
+    <main id="main-content" tabIndex={-1} className="home-clean text-foreground">
       {/* Hero kiểu KAIRN (2026-11-28): ảnh lều vàng lúc hoàng hôn + tiêu đề
           lớn bên trái + cụm tile 2×2 bên phải + thẻ câu chuyện + CTA.
           HeroIllustrated (tranh SVG) tạm không dùng — file vẫn còn. */}
