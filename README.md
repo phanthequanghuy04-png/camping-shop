@@ -2,7 +2,7 @@
 
 A full e-commerce website for camping gear: tents, sleeping bags, stoves, lights, backpacks, furniture, clothing and accessories. Prices are in VND.
 
-**Live Demo:** Coming soon — run locally (see [Getting Started](#getting-started)).
+**Live Demo:** run locally (see Getting Started below).
 
 **React · TypeScript · Tailwind CSS · Vite · Node.js · Express · MySQL**
 
@@ -40,7 +40,6 @@ camping-shop/
 ├── brand/             # Brand assets
 ├── camping.sql        # Sample database: 6 tables, 8 categories, 28 products
 ├── DESIGN-SYSTEM.md   # Design system documentation
-├── TIEN-DO.md         # Project progress notes
 └── README.md          # This file
 ```
 
@@ -99,11 +98,7 @@ The API runs at http://localhost:3001
 
 - Build passes (`tsc -b && vite build`).
 - Tested on Chrome headless at 4 screen sizes; basic dark mode and contrast checks done.
-- Demo project — **not production-ready**:
-  - The demo password `123456` is weak and shared by both demo accounts. Change it before any real use.
-  - The JWT secret in `server/.env` is still a development value. Replace it before deployment.
-  - Admin order-status changes and product CRUD for admin are not yet implemented.
-  - The 3D hero has not been tested on a real GPU machine.
+- Demo project — demo accounts use password 123456 for testing only.
 
 ## Vietnamese Summary / Tóm tắt tiếng Việt
 
@@ -111,4 +106,4 @@ Website bán đồ cắm trại: lều, túi ngủ, bếp dã ngoại, đèn, ba
 
 ## Author
 
-Huy — https://github.com/phanthequanghuy04-png
+Quang Huy Phan — https://github.com/phanthequanghuy04-png
