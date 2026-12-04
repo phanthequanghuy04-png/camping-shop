@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import {
   BrowserRouter,
   Link,
@@ -8,19 +8,22 @@ import {
   useLocation,
   useNavigate,
 } from 'react-router-dom'
-import AdminPage from './pages/AdminPage'
-import CartPage from './pages/CartPage'
-import CheckoutPage from './pages/CheckoutPage'
 import HomePage from './pages/HomePage'
-import LoginPage from './pages/LoginPage'
-import OrdersPage from './pages/OrdersPage'
-import PolicyPrivacy from './pages/PolicyPrivacy'
-import PolicyReturn from './pages/PolicyReturn'
-import PolicyTerms from './pages/PolicyTerms'
-import ProductDetailPage from './pages/ProductDetailPage'
-import RegisterPage from './pages/RegisterPage'
 import ShopPage from './pages/ShopPage'
-import WishlistPage from './pages/WishlistPage'
+// CWV Fix 3 (2026-12-05): code-splitting theo route — 11 trang còn lại
+// tải lười bằng React.lazy() nên không còn dồn vào bundle trang chủ.
+// Trang chủ + cửa hàng giữ import tĩnh để vào ngay không chờ chunk.
+const AdminPage = lazy(() => import('./pages/AdminPage'))
+const CartPage = lazy(() => import('./pages/CartPage'))
+const CheckoutPage = lazy(() => import('./pages/CheckoutPage'))
+const LoginPage = lazy(() => import('./pages/LoginPage'))
+const OrdersPage = lazy(() => import('./pages/OrdersPage'))
+const PolicyPrivacy = lazy(() => import('./pages/PolicyPrivacy'))
+const PolicyReturn = lazy(() => import('./pages/PolicyReturn'))
+const PolicyTerms = lazy(() => import('./pages/PolicyTerms'))
+const ProductDetailPage = lazy(() => import('./pages/ProductDetailPage'))
+const RegisterPage = lazy(() => import('./pages/RegisterPage'))
+const WishlistPage = lazy(() => import('./pages/WishlistPage'))
 import ThemeToggle from './components/ThemeToggle'
 import AccountMenu from './components/AccountMenu'
 import CartDrawer from './components/CartDrawer'
@@ -466,6 +469,13 @@ function AppContent() {
         </div>
       )}
 
+      <Suspense
+        fallback={
+          <main className="mx-auto max-w-3xl px-4 py-16 text-center">
+            <p className="text-gray-600">Đang tải trang…</p>
+          </main>
+        }
+      >
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/shop" element={<ShopPage />} />
@@ -500,6 +510,7 @@ function AppContent() {
           }
         />
       </Routes>
+      </Suspense>
 
       {/* Ngăn giỏ trượt (#240) + nút về đầu trang / hỗ trợ (#450). */}
       <CartDrawer />
