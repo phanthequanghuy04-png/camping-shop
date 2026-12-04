@@ -177,7 +177,7 @@ export default function OrdersPage() {
                   {(order.subtotal !== undefined ||
                     (order.discount_amount ?? 0) > 0 ||
                     (order.shipping_fee ?? 0) > 0) && (
-                    <p className="mt-1 text-sm text-gray-500">
+                    <p className="mt-1 text-sm text-muted-foreground">
                       Tạm tính{' '}
                       {formatVND(order.subtotal ?? order.total)}
                       {(order.discount_amount ?? 0) > 0 && (
