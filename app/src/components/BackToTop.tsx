@@ -5,6 +5,7 @@
 // tin nhắn chỉ ở trên trình duyệt này, chưa gửi về server).
 import { useEffect, useRef, useState } from 'react'
 import { scrollToTop } from '../lib/animations'
+import { trapTabKey } from '../lib/focusTrap'
 
 interface ChatMessage {
   from: 'shop' | 'me'
@@ -44,6 +45,8 @@ export default function BackToTop() {
   const topRef = useRef<HTMLButtonElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const openBtnRef = useRef<HTMLButtonElement>(null)
+  // WCAG 2.4.3 (M4): khung panel — để bẫy Tab khi mở.
+  const panelRef = useRef<HTMLDivElement>(null)
   const msgsRef = useRef<HTMLDivElement>(null)
   const genRef = useRef(0)
   const reduced =
@@ -174,6 +177,7 @@ export default function BackToTop() {
           </svg>
         </button>
         <div
+          ref={panelRef}
           className="u450-p"
           role="dialog"
           aria-label="Hỗ trợ"
@@ -183,6 +187,9 @@ export default function BackToTop() {
               e.stopPropagation()
               closeChat()
             }
+            // WCAG 2.4.3 (M4): bẫy Tab trong panel khi mở. Trả focus khi
+            // đóng đã có sẵn trong closeChat() (về nút mở khung).
+            trapTabKey(e, panelRef.current)
           }}
         >
           <div className="u450-hd" style={{ '--i': 0 } as React.CSSProperties}>
