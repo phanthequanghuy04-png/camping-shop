@@ -418,12 +418,14 @@ function AppContent() {
       </a>
       <Header />
 
+      {/* WCAG 2.1.1 (L4): toast là vùng live role="status"; nút tắt là
+          <button> thật (trước đây cả toast là <div onClick> nên bàn
+          phím không tắt được). Toast vẫn tự ẩn sau ~3,2 giây. */}
       {toast && (
         <div
           role="status"
           aria-live="polite"
-          onClick={() => setToastVisible(false)}
-          className={`fixed left-1/2 top-24 z-[60] flex -translate-x-1/2 cursor-pointer items-center gap-2 rounded-full bg-[#1B4332] px-5 py-3 text-sm font-medium whitespace-nowrap text-white shadow-[0_12px_32px_rgba(27,67,50,0.35)] transition-all duration-300 ease-out ${
+          className={`fixed left-1/2 top-24 z-[60] flex -translate-x-1/2 items-center gap-2 rounded-full bg-[#1B4332] px-5 py-3 text-sm font-medium whitespace-nowrap text-white shadow-[0_12px_32px_rgba(27,67,50,0.35)] transition-all duration-300 ease-out ${
             toastVisible
               ? 'translate-y-0 opacity-100'
               : '-translate-y-2 opacity-0'
@@ -453,6 +455,14 @@ function AppContent() {
             />
           </svg>
           {toast.message}
+          <button
+            type="button"
+            onClick={() => setToastVisible(false)}
+            aria-label="Đóng thông báo"
+            className="ml-1 grid h-6 w-6 shrink-0 place-items-center rounded-full text-lg leading-none text-white/80 transition hover:bg-white/15 hover:text-white focus:outline-2 focus:outline-white"
+          >
+            ×
+          </button>
         </div>
       )}
 
