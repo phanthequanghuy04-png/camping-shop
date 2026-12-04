@@ -32,6 +32,8 @@ export default function HeroKairn() {
       {/* Ảnh nền: lều vàng lúc hoàng hôn, rừng thông, lửa trại */}
       <img
         src={resolveImage('/images/hero-camp.jpg')}
+        srcSet={`${resolveImage('/images/hero-camp-800.webp')} 800w, ${resolveImage('/images/hero-camp-1600.webp')} 1600w`}
+        sizes="100vw"
         alt=""
         aria-hidden="true"
         decoding="async"
