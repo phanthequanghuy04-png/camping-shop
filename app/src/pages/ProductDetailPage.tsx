@@ -97,7 +97,7 @@ export default function ProductDetailPage() {
 
   if (!product) {
     return (
-      <main className="mx-auto max-w-3xl bg-background px-4 py-16 text-center text-foreground">
+      <main id="main-content" tabIndex={-1} className="mx-auto max-w-3xl bg-background px-4 py-16 text-center text-foreground">
         <h1 className="font-[Be_Vietnam_Pro,Inter,sans-serif] text-3xl font-bold text-foreground">
           Không tìm thấy sản phẩm
         </h1>
@@ -153,7 +153,7 @@ export default function ProductDetailPage() {
   }
 
   return (
-    <main className="bg-background text-foreground">
+    <main id="main-content" tabIndex={-1} className="bg-background text-foreground">
       <div className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6 md:py-12">
         <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
           <Link to="/" className="hover:text-primary-text hover:underline">
