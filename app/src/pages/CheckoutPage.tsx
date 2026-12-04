@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { formatVND, useCart } from '../context/CartContext'
 import { getSessionUser } from '../data/users'
@@ -77,6 +77,17 @@ export default function CheckoutPage() {
   const [address, setAddress] = useState('')
   const [phone, setPhone] = useState(sessionUser?.phone ?? '')
   const [error, setError] = useState('')
+  // WCAG 3.3.1/3.3.3 (M5): lỗi gắn từng field (mẫu EmailSignInForm:
+  // aria-invalid + aria-describedby trỏ tới vùng lỗi của chính ô đó),
+  // thay vì chỉ một thông báo chung ở đầu form.
+  const [fieldErrors, setFieldErrors] = useState<{
+    name?: string
+    address?: string
+    phone?: string
+  }>({})
+  const nameInputRef = useRef<HTMLInputElement>(null)
+  const addressInputRef = useRef<HTMLTextAreaElement>(null)
+  const phoneInputRef = useRef<HTMLInputElement>(null)
   const [placedOrder, setPlacedOrder] = useState<StoredOrder | null>(null)
   // 'api' = đơn đã lưu vào DB qua API; 'local' = API lỗi nên lưu localStorage.
   const [orderSource, setOrderSource] = useState<'api' | 'local' | null>(null)
@@ -263,22 +274,29 @@ export default function CheckoutPage() {
     const addr = address.trim()
     const phoneDigits = phone.replace(/[\s-]/g, '')
 
-    if (!name) {
-      setError('Vui lòng nhập họ tên người nhận.')
+    // WCAG 3.3.1/3.3.3 (M5): kiểm tra HẾT các field rồi báo lỗi từng ô
+    // (trước đây return ngay ở lỗi đầu tiên nên SR chỉ nghe được một
+    // thông báo chung, không biết ô nào sai). Focus ô lỗi đầu tiên.
+    const nextErrors: { name?: string; address?: string; phone?: string } =
+      {}
+    if (!name) nextErrors.name = 'Vui lòng nhập họ tên người nhận.'
+    if (!addr) nextErrors.address = 'Vui lòng nhập địa chỉ giao hàng.'
+    if (!phoneDigits) nextErrors.phone = 'Vui lòng nhập số điện thoại.'
+    else if (!isValidPhone(phoneDigits))
+      nextErrors.phone =
+        'Số điện thoại phải có đúng 10 chữ số (ví dụ: 0912345678).'
+    if (Object.keys(nextErrors).length > 0) {
+      setFieldErrors(nextErrors)
+      setError('Vui lòng kiểm tra lại các trường bên dưới.')
+      const firstInvalid = nextErrors.name
+        ? nameInputRef.current
+        : nextErrors.address
+          ? addressInputRef.current
+          : phoneInputRef.current
+      firstInvalid?.focus()
       return
     }
-    if (!addr) {
-      setError('Vui lòng nhập địa chỉ giao hàng.')
-      return
-    }
-    if (!phoneDigits) {
-      setError('Vui lòng nhập số điện thoại.')
-      return
-    }
-    if (!isValidPhone(phoneDigits)) {
-      setError('Số điện thoại phải có đúng 10 chữ số (ví dụ: 0912345678).')
-      return
-    }
+    setFieldErrors({})
 
     // Thử tạo đơn qua API trước (trừ tồn kho + xóa giỏ phía server).
     // API lỗi (chưa chạy / hết hàng...) -> fallback lưu localStorage như trước.
@@ -404,6 +422,12 @@ export default function CheckoutPage() {
             Thông tin giao hàng
           </h2>
 
+          {/* WCAG 3.3.2 (L3): ghi chú rõ trường nào bắt buộc — dấu * đỏ
+              một mình là tín hiệu chỉ bằng màu + ký hiệu. */}
+          <p className="mt-2 text-sm text-gray-600">
+            Các trường đánh dấu * là bắt buộc.
+          </p>
+
           {error && (
             <p
               role="alert"
@@ -415,45 +439,114 @@ export default function CheckoutPage() {
 
           <label className="mt-4 block">
             <span className="text-sm font-medium text-gray-700">
-              Họ tên người nhận <span className="text-red-600">*</span>
+              Họ tên người nhận{' '}
+              <span className="text-red-700" aria-hidden="true">
+                *
+              </span>{' '}
+              <span className="sr-only">(bắt buộc)</span>
             </span>
             <input
+              id="checkout-name"
+              ref={nameInputRef}
               type="text"
               value={customerName}
-              onChange={(e) => setCustomerName(e.target.value)}
+              onChange={(e) => {
+                setCustomerName(e.target.value)
+                if (fieldErrors.name)
+                  setFieldErrors((prev) => ({ ...prev, name: undefined }))
+              }}
               placeholder="Ví dụ: Nguyễn Văn An"
               autoComplete="name"
+              aria-required="true"
+              aria-invalid={fieldErrors.name ? true : undefined}
+              aria-describedby={
+                fieldErrors.name ? 'checkout-name-error' : undefined
+              }
               className={`${inputClass} mt-1`}
             />
+            {fieldErrors.name && (
+              <span
+                id="checkout-name-error"
+                className="mt-1 block text-sm font-medium text-red-700"
+              >
+                {fieldErrors.name}
+              </span>
+            )}
           </label>
 
           <label className="mt-4 block">
             <span className="text-sm font-medium text-gray-700">
-              Địa chỉ giao hàng <span className="text-red-600">*</span>
+              Địa chỉ giao hàng{' '}
+              <span className="text-red-700" aria-hidden="true">
+                *
+              </span>{' '}
+              <span className="sr-only">(bắt buộc)</span>
             </span>
             <textarea
+              id="checkout-address"
+              ref={addressInputRef}
               value={address}
-              onChange={(e) => setAddress(e.target.value)}
+              onChange={(e) => {
+                setAddress(e.target.value)
+                if (fieldErrors.address)
+                  setFieldErrors((prev) => ({ ...prev, address: undefined }))
+              }}
               placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành phố"
               autoComplete="street-address"
               rows={3}
+              aria-required="true"
+              aria-invalid={fieldErrors.address ? true : undefined}
+              aria-describedby={
+                fieldErrors.address ? 'checkout-address-error' : undefined
+              }
               className={`${inputClass} mt-1 resize-y`}
             />
+            {fieldErrors.address && (
+              <span
+                id="checkout-address-error"
+                className="mt-1 block text-sm font-medium text-red-700"
+              >
+                {fieldErrors.address}
+              </span>
+            )}
           </label>
 
           <label className="mt-4 block">
             <span className="text-sm font-medium text-gray-700">
-              Số điện thoại <span className="text-red-600">*</span>
+              Số điện thoại{' '}
+              <span className="text-red-700" aria-hidden="true">
+                *
+              </span>{' '}
+              <span className="sr-only">(bắt buộc)</span>
             </span>
             <input
+              id="checkout-phone"
+              ref={phoneInputRef}
               type="tel"
               value={phone}
-              onChange={(e) => setPhone(e.target.value)}
+              onChange={(e) => {
+                setPhone(e.target.value)
+                if (fieldErrors.phone)
+                  setFieldErrors((prev) => ({ ...prev, phone: undefined }))
+              }}
               placeholder="0912345678"
               autoComplete="tel"
               inputMode="numeric"
+              aria-required="true"
+              aria-invalid={fieldErrors.phone ? true : undefined}
+              aria-describedby={
+                fieldErrors.phone ? 'checkout-phone-error' : undefined
+              }
               className={`${inputClass} mt-1`}
             />
+            {fieldErrors.phone && (
+              <span
+                id="checkout-phone-error"
+                className="mt-1 block text-sm font-medium text-red-700"
+              >
+                {fieldErrors.phone}
+              </span>
+            )}
             <span className="mt-1 block text-xs text-gray-500">
               Số điện thoại gồm đúng 10 chữ số.
             </span>
@@ -461,7 +554,11 @@ export default function CheckoutPage() {
 
           <label className="mt-4 block">
             <span className="text-sm font-medium text-gray-700">
-              Khu vực giao hàng <span className="text-red-600">*</span>
+              Khu vực giao hàng{' '}
+              <span className="text-red-700" aria-hidden="true">
+                *
+              </span>{' '}
+              <span className="sr-only">(bắt buộc)</span>
             </span>
             <select
               value={shippingRegion}
@@ -484,7 +581,11 @@ export default function CheckoutPage() {
 
           <fieldset className="mt-4">
             <legend className="text-sm font-medium text-gray-700">
-              Phương thức thanh toán <span className="text-red-600">*</span>
+              Phương thức thanh toán{' '}
+              <span className="text-red-700" aria-hidden="true">
+                *
+              </span>{' '}
+              <span className="sr-only">(bắt buộc)</span>
             </legend>
             <div className="mt-2 space-y-2">
               {PAYMENT_METHODS.map((method) => (
