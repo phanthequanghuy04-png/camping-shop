@@ -7,6 +7,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { formatVND, useCart } from '../context/CartContext'
 import { FREE_SHIPPING_THRESHOLD } from '../lib/coupons'
 import { resolveImage } from '../data/products'
+import { trapTabKey } from '../lib/focusTrap'
 
 const DIGITS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']
 
@@ -78,6 +79,10 @@ export default function CartDrawer() {
     )
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') closeDrawer()
+      // WCAG 2.4.3 (M4): bẫy Tab trong ngăn khi mở — Tab không được đi
+      // ra nội dung phía sau dialog. Trả focus khi đóng do CartContext
+      // (closeDrawer) lo, mẫu closeChat() của BackToTop.
+      trapTabKey(event, drawerRef.current)
     }
     window.addEventListener('keydown', onKeyDown)
     return () => {
