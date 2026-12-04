@@ -66,7 +66,7 @@ export default function CartPage() {
                   Sản phẩm #{item.productId}
                 </p>
               )}
-              <p className="mt-1 text-sm text-gray-500">
+              <p className="mt-1 text-sm text-muted-foreground">
                 {formatVND(item.unitPrice)} / sản phẩm
               </p>
               {!item.product && (
@@ -125,7 +125,7 @@ export default function CartPage() {
           <p className="mt-1 text-2xl font-bold text-emerald-800">
             {formatVND(totalPrice)}
           </p>
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="mt-1 text-sm text-muted-foreground">
             Phí vận chuyển sẽ được tính ở bước đặt hàng.
           </p>
         </div>
