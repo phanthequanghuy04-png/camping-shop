@@ -25,7 +25,7 @@ export default function WishlistPage() {
   const wished = products.filter((p) => ids.includes(p.id))
 
   return (
-    <main className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6">
+    <main id="main-content" tabIndex={-1} className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6">
       <h1 className="text-2xl font-bold text-emerald-900 sm:text-3xl">
         Sản phẩm yêu thích
       </h1>
